@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07070a">
+<title>Reposição WeCare</title>
+<meta name="description" content="Peça a reposição dos seus seguidores de forma simples e rápida.">
+<style>
+:root{
+  --bg:#07070a; --card:#0e0e13; --card2:#14141b; --line:rgba(255,255,255,.09);
+  --txt:#f6f3ee; --mut:#a9a49b; --champ:#dcc6a3; --champ2:#b89a6e;
+  --red:#e0202f; --red2:#a10f1d; --ok:#3ecf8e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  position:relative;min-height:100vh;background:var(--bg);color:var(--txt);overflow-x:hidden;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(900px 480px at 50% -120px,rgba(224,32,47,.22),transparent 70%),
+    radial-gradient(700px 420px at 100% 40%,rgba(220,198,163,.07),transparent 70%);
+  background-repeat:no-repeat;
+}
+body.lock{overflow:hidden}
+.hero3d{position:absolute;left:0;right:0;top:0;height:460px;overflow:hidden;pointer-events:none;perspective:520px;
+  -webkit-mask-image:linear-gradient(#000 10%,transparent 92%);mask-image:linear-gradient(#000 10%,transparent 92%)}
+.hero3d i{position:absolute;left:-60%;right:-60%;top:150px;height:700px;transform:rotateX(70deg);transform-origin:50% 0;
+  background-image:linear-gradient(rgba(220,198,163,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(224,32,47,.20) 1px,transparent 1px);
+  background-size:46px 46px;animation:gm 5s linear infinite}
+@keyframes gm{to{background-position:0 46px,0 0}}
+.wrap{position:relative;max-width:560px;margin:0 auto;padding:44px 20px 40px}
+
+/* ===== topo ===== */
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--champ);font-size:11px;letter-spacing:.34em;text-transform:uppercase;font-weight:700}
+.eyebrow:before,.eyebrow:after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,var(--champ2))}
+.eyebrow:after{transform:scaleX(-1)}
+h1{margin:20px 0 0;text-align:center;font-weight:800;letter-spacing:-.02em}
+h1 .l1{display:block;font-size:clamp(24px,7.4vw,46px);line-height:1.1;white-space:nowrap;
+  background:linear-gradient(180deg,#ffffff,#f3e3c3 55%,#c8a977);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 16px rgba(0,0,0,.6))}
+h1 .l2{display:block;margin-top:10px;font-size:26px;line-height:1.15;color:var(--txt)}
+h1 .l2 em{font-style:normal;color:#ff4a58;text-shadow:0 0 22px rgba(224,32,47,.45)}
+.sub{text-align:center;color:var(--mut);font-size:15.5px;max-width:430px;margin:16px auto 0}
+.line{width:64px;height:2px;margin:20px auto 0;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+
+/* aviso de atenção */
+.atencao{position:relative;margin-top:22px;border-radius:18px;padding:1px;
+  background:linear-gradient(135deg,rgba(255,74,88,.9),rgba(220,198,163,.75) 45%,rgba(184,154,110,.25));
+  box-shadow:0 18px 40px -22px rgba(224,32,47,.7)}
+.atencao-in{position:relative;overflow:hidden;border-radius:17px;padding:16px 16px 16px 16px;
+  background:radial-gradient(260px 120px at 0% 0%,rgba(224,32,47,.20),transparent 70%),linear-gradient(180deg,#17151b,#0d0c11)}
+.atencao-in:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.09) 50%,transparent 62%);transform:translateX(-130%);animation:sh 5s ease-in-out infinite;pointer-events:none}
+.at-head{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:800;color:#ff6b77}
+.at-head .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(180deg,#f0303f,var(--red2));box-shadow:0 6px 14px -4px rgba(224,32,47,.8),inset 0 1px 0 rgba(255,255,255,.3)}
+.at-head .ic svg{width:14px;height:14px}
+.at-rows{display:grid;gap:9px;margin-top:13px}
+.at-row{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(220,198,163,.18);font-size:14.5px;color:#ece7dd;line-height:1.35}
+.at-row svg{flex:0 0 auto;width:20px;height:20px;color:var(--champ)}
+.at-row b{color:#fff;white-space:nowrap}
+@media(max-width:400px){.at-row{font-size:13.2px;gap:9px;padding:10px}.at-row svg{width:18px;height:18px}.atencao-in{padding:14px 12px}}
+
+.card{margin-top:22px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:22px;
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.02),inset 0 1px 0 rgba(255,255,255,.05)}
+label{display:block;font-size:13px;color:var(--champ);letter-spacing:.06em;text-transform:uppercase;font-weight:600;margin-bottom:10px}
+.field{position:relative}
+.field span{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--champ);font-weight:700;font-size:18px;pointer-events:none}
+input{width:100%;height:56px;border-radius:14px;border:1px solid var(--line);background:#09090d;color:var(--txt);
+  padding:0 16px 0 40px;font-size:17px;outline:none;transition:border-color .2s,box-shadow .2s}
+input::placeholder{color:#6f6b64}
+input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(224,32,47,.22),0 0 22px rgba(224,32,47,.18)}
+input:disabled{opacity:.7}
+button.go{position:relative;overflow:hidden;width:100%;height:56px;margin-top:14px;border:0;border-radius:14px;cursor:pointer;color:#fff;font-size:16.5px;font-weight:700;letter-spacing:.02em;
+  background:linear-gradient(180deg,#f0303f,var(--red2));box-shadow:0 12px 30px -10px rgba(224,32,47,.75),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 6px rgba(0,0,0,.25);
+  transition:transform .15s,filter .2s,opacity .2s;display:flex;align-items:center;justify-content:center;gap:10px}
+button.go:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%);transform:translateX(-130%);animation:sh 3.6s ease-in-out infinite}
+@keyframes sh{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+button.go:hover{filter:brightness(1.08)}
+button.go:active{transform:scale(.985)}
+button.go:disabled{opacity:.6;cursor:not-allowed}
+.hint{margin-top:12px;font-size:13px;color:var(--mut);text-align:center;transition:color .2s}
+.aceite{margin-top:10px;font-size:12px;color:#8d887f;text-align:center}
+.aceite a,.linkbtn{color:var(--champ);text-decoration:underline;text-underline-offset:3px;background:none;border:0;font:inherit;cursor:pointer;padding:0}
+
+/* ===== resultado ===== */
+#res{display:none;margin-top:22px;padding-top:6px}
+#res.show{display:block;animation:in .4s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.scene{position:relative;width:176px;height:176px;margin:8px auto 0}
+.medal{position:relative;width:100%;height:100%;
+  --c1:#ff7a85;--c2:#e0202f;--glow:rgba(224,32,47,.8)}
+.medal[data-st=ok]{--c1:#9ef5cd;--c2:#25b877;--glow:rgba(62,207,142,.75)}
+.medal[data-st=aviso]{--c1:#f8eedb;--c2:#c8a977;--glow:rgba(220,198,163,.65)}
+.medal[data-st=erro]{--c1:#ff7a85;--c2:#a10f1d;--glow:rgba(224,32,47,.8)}
+.m-shadow{position:absolute;left:10%;right:10%;bottom:-26px;height:24px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.8),transparent);filter:blur(6px)}
+.m-ring{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 200deg,#f8edd8,#b9975f,#6d5430,#dcc6a3,#f8edd8,#a88653,#ebd9b8,#f8edd8);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 24px),#000 calc(100% - 23px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 24px),#000 calc(100% - 23px));
+  box-shadow:0 14px 30px -12px rgba(0,0,0,.9)}
+.m-prog{position:absolute;inset:7px;border-radius:50%;
+  background:conic-gradient(var(--c1),var(--c2) calc(var(--p,0)*3.6deg),rgba(255,255,255,.07) calc(var(--p,0)*3.6deg));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 11px),#000 calc(100% - 10px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 11px),#000 calc(100% - 10px));
+  filter:drop-shadow(0 0 7px var(--glow))}
+.m-face{position:absolute;inset:26px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 30% 22%,#2c2c36,#0b0b0f 72%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 12px 30px rgba(0,0,0,.85),0 0 34px -4px var(--glow)}
+.m-num{font-size:38px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 18px var(--glow)}
+.m-ico{display:none}
+.m-ico svg{width:56px;height:56px;color:var(--c1);filter:drop-shadow(0 0 8px var(--glow))}
+.m-ico path,.m-ico circle{stroke-dasharray:60;stroke-dashoffset:60;animation:dr .7s .1s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.medal.done .m-num{display:none}
+.medal.done .m-ico{display:block;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.status{margin-top:34px;text-align:center;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--champ);font-weight:700}
+.out{margin-top:14px;border-radius:16px;padding:18px;border:1px solid var(--line);background:#0a0a0e;opacity:0;max-height:0;overflow:hidden;padding-top:0;padding-bottom:0;border-width:0;
+  transition:opacity .45s ease,max-height .6s ease,padding .45s ease}
+#res.done .out{opacity:1;max-height:1100px;padding:18px;border-width:1px}
+#res.ok .out{border-color:rgba(62,207,142,.45);background:linear-gradient(180deg,rgba(62,207,142,.08),#0a0a0e)}
+#res.aviso .out{border-color:rgba(220,198,163,.4);background:linear-gradient(180deg,rgba(220,198,163,.07),#0a0a0e)}
+#res.erro .out{border-color:rgba(224,32,47,.5);background:linear-gradient(180deg,rgba(224,32,47,.09),#0a0a0e)}
+.out h2{font-size:19px;font-weight:700;margin-bottom:6px;text-align:center}
+.out p{font-size:15px;color:#d6d1c8;text-align:center}
+
+/* garantia */
+.gar{display:none;margin-top:16px;padding:18px 16px;border-radius:14px;background:linear-gradient(180deg,#111118,#0b0b10);border:1px solid var(--line);text-align:center}
+.gar.show{display:block;animation:in .45s ease}
+.gar-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;white-space:nowrap;
+  background:rgba(220,198,163,.1);border:1px solid rgba(220,198,163,.38);color:var(--champ);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.gar-pill svg{width:15px;height:15px}
+.gar-big{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:14px 0 14px}
+.gar-big span{font-size:64px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fbf1dc,#c8a977);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
+.gar-big small{color:#cfc9be;font-size:18px;font-weight:600}
+.gar-bar{position:relative;height:14px;border-radius:9px;background:#06060a;border:1px solid rgba(220,198,163,.2);box-shadow:inset 0 2px 5px rgba(0,0,0,.8);overflow:hidden}
+.gar-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:9px;
+  background:linear-gradient(180deg,#f8edd8,#c8a977 55%,#a98657);box-shadow:0 0 16px rgba(220,198,163,.55);
+  transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.gar-bar i:after{content:"";position:absolute;right:0;top:0;bottom:0;width:8px;border-radius:9px;background:#fff;opacity:.75;filter:blur(2px)}
+.gar-scale{display:flex;justify-content:space-between;margin-top:7px;font-size:11.5px;color:var(--mut);letter-spacing:.04em}
+.gar-note{margin-top:12px;font-size:12.5px;color:var(--mut)}
+
+/* ===== seções ===== */
+h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--champ);margin:36px 0 14px;text-align:center;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.step{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(180deg,#14141b,#0d0d12);
+  border:1px solid var(--line);border-radius:16px;padding:20px 8px 14px;box-shadow:0 14px 30px -20px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.04)}
+.step i{position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:12px;color:#fff;
+  background:linear-gradient(180deg,#f0303f,var(--red2));box-shadow:0 6px 14px -4px rgba(224,32,47,.7),inset 0 1px 0 rgba(255,255,255,.3)}
+.step .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px;color:var(--champ);
+  background:rgba(220,198,163,.08);border:1px solid rgba(220,198,163,.25)}
+.step .ico svg{width:22px;height:22px}
+.step div.t{font-size:13px;line-height:1.35;color:#e3ded5}
+.step div.t b{display:block;color:#fff;font-size:13.5px;margin-bottom:3px}
+
+.imp{position:relative;margin-top:16px;border-radius:16px;padding:16px;border:1px solid rgba(224,32,47,.4);
+  background:radial-gradient(260px 120px at 100% 0%,rgba(224,32,47,.16),transparent 70%),linear-gradient(180deg,#15131a,#0c0b10)}
+.imp h4{display:flex;align-items:center;gap:9px;font-size:15.5px;margin-bottom:8px}
+.imp h4 svg{flex:0 0 auto;width:20px;height:20px;color:#ff6b77}
+.imp p{font-size:14px;color:#d6d1c8}
+.imp p+p{margin-top:8px}
+.imp b{color:#fff}
+
+.rules{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 16px}
+.rules li{list-style:none;display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:#d6d1c8}
+.rules li:last-child{border-bottom:0}
+.rules li svg{flex:0 0 auto;width:20px;height:20px;margin-top:2px;color:var(--champ)}
+.rules b{color:var(--txt)}
+
+footer{margin-top:40px;text-align:center;font-size:13px;color:var(--mut)}
+footer a{color:var(--champ);text-decoration:none;font-weight:600}
+footer p+p{margin-top:6px}
+.fl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin:16px 0 12px;font-size:13.5px}
+.fine{margin-top:14px;font-size:11.5px;color:#77736b}
+
+/* ===== termos ===== */
+.ov{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(3,3,6,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ov.open{display:flex;animation:fade .25s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{width:100%;max-width:640px;max-height:90vh;display:flex;flex-direction:column;border-radius:22px 22px 0 0;border:1px solid rgba(220,198,163,.3);border-bottom:0;
+  background:linear-gradient(180deg,#16161d,#0c0c11);box-shadow:0 -20px 60px -20px rgba(0,0,0,.9);animation:up .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sh-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--line)}
+.sh-head h2{font-size:17px;letter-spacing:.02em}
+.sh-head h2 small{display:block;font-size:11.5px;color:var(--mut);font-weight:500;margin-top:2px}
+.x{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#0b0b10;color:#fff;cursor:pointer;display:grid;place-items:center}
+.x svg{width:18px;height:18px}
+.sh-body{overflow:auto;padding:6px 20px 28px;-webkit-overflow-scrolling:touch}
+.sh-body h5{font-size:14px;color:var(--champ);margin:20px 0 6px;letter-spacing:.02em}
+.sh-body p{font-size:14px;color:#cfc9be;margin-top:6px}
+.sh-body p b{color:#fff}
+.chk{display:flex;align-items:flex-start;gap:11px;margin:16px 0 0;font-size:14px;color:#d6d1c8;line-height:1.4;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400}
+.chk input{-webkit-appearance:none;appearance:none;flex:0 0 auto;width:24px;height:24px;margin:0;padding:0;border-radius:7px;border:1.5px solid rgba(220,198,163,.55);background:#09090d;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
+.chk input:checked{background:linear-gradient(180deg,#f0303f,var(--red2));border-color:#ff6b77}
+.chk input:checked:after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.chk.err input{border-color:#ff6b77;box-shadow:0 0 0 3px rgba(224,32,47,.28)}
+.chk>span{padding-top:2px}
+button.sec{width:100%;height:48px;margin-top:10px;border-radius:14px;border:1px solid rgba(220,198,163,.35);background:rgba(220,198,163,.06);color:var(--champ);font-size:15px;font-weight:600;cursor:pointer;transition:filter .2s,opacity .2s}
+button.sec:hover{filter:brightness(1.15)}
+button.sec:disabled{opacity:.6;cursor:not-allowed}
+a.wa{display:flex;align-items:center;justify-content:center;gap:10px;height:50px;margin-top:16px;border-radius:14px;text-decoration:none;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(180deg,#25b877,#17895a);box-shadow:0 10px 24px -12px rgba(37,184,119,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+a.wa svg{width:20px;height:20px}
+.out a.wa{display:none}
+#res.done .out a.wa{display:flex}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 16px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;font-size:14.5px;font-weight:600;color:var(--txt)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";flex:0 0 auto;color:var(--champ);font-size:22px;line-height:1}
+.faq details[open] summary:after{content:"\2212"}
+.faq details p{padding:0 0 14px;font-size:14px;color:#cfc9be}
+.loja{margin-top:22px;padding:16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#14141b,#0d0d12);text-align:center}
+.loja p{font-size:14px;color:#d6d1c8;margin-bottom:10px}
+a.lj{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 24px;border-radius:12px;border:1px solid rgba(220,198,163,.4);color:var(--champ);text-decoration:none;font-weight:700;font-size:14.5px}
+@media(min-width:600px){.ov{align-items:center}.sheet{border-radius:22px;border-bottom:1px solid rgba(220,198,163,.3)}.wrap{padding-top:56px}h1 .l2{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.hero3d i,button.go:after,.atencao-in:after{animation:none}}
+</style>
+</head>
+<body>
+<div class="hero3d" aria-hidden="true"><i></i></div>
+<div class="wrap">
+
+  <div class="eyebrow">Agência WeCare</div>
+  <h1>
+    <span class="l1">Caiu seu seguidor...</span>
+    <span class="l2">Peça sua <em>reposição</em></span>
+  </h1>
+  <p class="sub">Digite o @ do seu Instagram. A gente confere o seu pedido e já pede a reposição para você.</p>
+  <div class="line"></div>
+
+  <div class="atencao" role="note">
+    <div class="atencao-in">
+      <div class="at-head"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v9M12 19h.01"/></svg></span>Atenção</div>
+      <div class="at-rows">
+        <div class="at-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Só vale <b>24 horas</b> depois da compra.</span></div>
+        <div class="at-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>Vale por <b>30 dias</b>.</span></div>
+        <div class="at-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Peça só 1 vez a cada <b>48 horas</b>.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <form class="card" id="f" autocomplete="off" novalidate>
+    <label for="perfil">Seu @ do Instagram</label>
+    <div class="field">
+      <span>@</span>
+      <input id="perfil" name="perfil" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" placeholder="seuperfil" aria-describedby="hint">
+    </div>
+    <label class="chk" id="chkw"><input type="checkbox" id="aceite"><span>Li e concordo com os <button type="button" class="linkbtn" data-doc="termos">Termos de Uso</button>.</span></label>
+    <button type="submit" class="go" id="b"><span id="bt">Pedir reposição</span></button>
+    <button type="button" class="sec" id="bs">Ver status do pedido</button>
+    <p class="hint" id="hint">Digite igual ao seu Instagram, com pontos e underlines.</p>
+
+    <div id="res" aria-live="polite">
+      <div class="scene" id="scene">
+        <div class="medal" id="medal" data-st="load">
+          <div class="m-shadow"></div>
+          <div class="m-ring"></div>
+          <div class="m-prog"></div>
+          <div class="m-face"><div class="m-num" id="pct">0%</div><div class="m-ico" id="ico"></div></div>
+        </div>
+      </div>
+      <div class="status" id="st">Verificando o seu pedido</div>
+      <div class="out" id="out">
+        <h2 id="rt"></h2>
+        <p id="rm"></p>
+        <div class="gar" id="gar">
+          <div class="gar-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg>Dos 30 dias de reposição</div>
+          <div class="gar-big"><span id="gd">30</span><small id="gl">dias restantes</small></div>
+          <div class="gar-bar"><i id="gf"></i></div>
+          <div class="gar-scale"><span>Hoje</span><span>30 dias</span></div>
+          <p class="gar-note">Cobre só os seguidores que a WeCare entregou.</p>
+        </div>
+        <div class="gar" id="lib">
+          <div class="gar-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Reposição abre em</div>
+          <div class="gar-big"><span id="ld">24</span><small id="ll">horas</small></div>
+          <div class="gar-bar"><i id="lf"></i></div>
+          <div class="gar-scale"><span>Compra</span><span>24 horas</span></div>
+          <p class="gar-note">Depois desse prazo, volte aqui e peça a reposição.</p>
+        </div>
+        <a class="wa" id="wa1" href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg><span>Falar com a equipe</span></a>
+      </div>
+    </div>
+  </form>
+
+  <h3>Como funciona</h3>
+  <div class="steps">
+    <div class="step"><i>1</i>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></svg></div>
+      <div class="t"><b>Digite o @</b>e toque em pedir</div></div>
+    <div class="step"><i>2</i>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg></div>
+      <div class="t"><b>Conferimos</b>o seu pedido e pedimos a reposição</div></div>
+    <div class="step"><i>3</i>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div class="t"><b>Aguarde</b>até 48 horas para a reposição entrar</div></div>
+  </div>
+
+  <div class="imp">
+    <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M12 8v5M12 16.5h.01"/></svg>Só repomos o que você comprou com a gente</h4>
+    <p>Não repomos seguidores que você comprou em outros lugares. Repomos <b>somente os seguidores que a WeCare entregou</b> no seu perfil.</p>
+    <p>Exemplo: se você comprou 100 mil seguidores em outro lugar e mais 1.000 com a WeCare, repomos só os 1.000 da WeCare. Os seguidores de outros lugares não entram. E a reposição não vale para sempre: vale só por 30 dias.</p>
+  </div>
+
+  <h3>Regras da reposição</h3>
+  <ul class="rules">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div>A reposição só abre <b>24 horas depois da compra</b>, para os seguidores terminarem de entrar. Antes disso, a página mostra quantas horas faltam.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><div>Vale por <b>30 dias</b> depois da compra, para seguidores <b>brasileiros e orgânicos</b>.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg><div>Repomos só os <b>seguidores que a WeCare entregou</b>, não os que o perfil já tinha antes.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><div><b>Não repomos</b> seguidores comprados em outros lugares.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div>Seguidores <b>mundiais não têm reposição</b>.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div>Depois de pedir, a reposição pode levar <b>até 48 horas</b>. Só peça de novo depois desse prazo.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.6-1.7"/></svg><div>Deixe o perfil <b>aberto</b>, para qualquer pessoa conseguir ver, e com o mesmo @ até terminar.</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h12M12 6l6 6-6 6"/></svg><div>Repomos o que caiu, <b>até o total que a WeCare entregou</b>. Não passa disso.</div></li>
+  </ul>
+
+  <h3>Dúvidas frequentes</h3>
+  <div class="faq">
+    <details><summary>Por que seguidor mundial não tem reposição?</summary><p>Seguidor mundial vem de vários países e cai mais. Por isso, na hora da compra a gente avisa que ele não tem reposição.</p></details>
+    <details><summary>Por que meus seguidores caíram?</summary><p>O Instagram limpa contas de tempos em tempos, e parte dos seguidores pode sair. Por isso a gente dá 30 dias de reposição nos seguidores brasileiros e orgânicos.</p></details>
+    <details><summary>Comprei seguidores em outro lugar também. Vocês repõem tudo?</summary><p>Não. A gente repõe só o que você comprou com a WeCare. Se comprou 100 mil em outro lugar e 1.000 com a gente, repomos até 1.000.</p></details>
+    <details><summary>Quanto tempo leva para voltar?</summary><p>Até 48 horas depois do pedido de reposição. Não precisa pedir de novo nesse tempo.</p></details>
+    <details><summary>Quando posso pedir a reposição?</summary><p>A partir de 24 horas depois da compra e até 30 dias. Se você pediu agora, só pode pedir de novo depois de 48 horas.</p></details>
+    <details><summary>Meu perfil pode estar fechado?</summary><p>Não. Deixe o perfil aberto, para qualquer pessoa conseguir ver, até a reposição terminar.</p></details>
+    <details><summary>Como sei se o meu pedido já terminou?</summary><p>Digite o @ e toque em "Ver status do pedido". A página mostra se ele está na fila, entrando ou terminado.</p></details>
+  </div>
+
+  <a class="wa" id="wa2" href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg><span>Falar com a equipe</span></a>
+
+  <div class="loja">
+    <p>Quer comprar mais seguidores ou engajamento?</p>
+    <a class="lj" href="https://loja-wecare.vercel.app" target="_blank" rel="noopener">Ir para a loja</a>
+  </div>
+
+  <footer>
+    <div class="fl"><button type="button" class="linkbtn" data-doc="termos">Termos de Uso</button><button type="button" class="linkbtn" data-doc="priv">Privacidade</button><button type="button" class="linkbtn" data-doc="cook">Cookies</button></div>
+    <p>Agência WeCare, 10 anos no mercado.</p>
+    <p><a href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener">@agencia.wecare</a></p>
+    <p class="fine">© 2026 Agência WeCare. Todos os direitos reservados.</p>
+  </footer>
+</div>
+
+<!-- Termos de Uso -->
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="tt" hidden>
+  <div class="sheet">
+    <div class="sh-head">
+      <h2 id="tt"><span id="ttt">Termos de Uso</span><small id="tts">Reposição WeCare, versão de 12/12/2026</small></h2>
+      <button type="button" class="x" id="fecha" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sh-body" id="b-termos">
+      <p>Ao usar esta página e pedir a reposição, você diz que leu e concorda com estes termos.</p>
+
+      <h5>1. O que é a reposição</h5>
+      <p>É um benefício da Agência WeCare para repor seguidores que a WeCare entregou e que caíram depois. A gente faz o pedido ao fornecedor do serviço. Não é uma garantia de resultado.</p>
+
+      <h5>2. Quem tem direito</h5>
+      <p>Seguidores do Instagram <b>brasileiros e orgânicos</b>, comprados com a WeCare e pedidos dentro de <b>30 dias</b> depois da compra. Passou desse prazo, o direito à reposição acaba.</p>
+
+      <h5>3. O que a reposição cobre</h5>
+      <p>Só os seguidores que a <b>WeCare entregou</b> em cada pedido. Não cobre seguidores que o perfil já tinha antes, nem seguidores comprados em outros lugares. A WeCare não responde por queda de serviço de terceiros.</p>
+
+      <h5>4. O que não é coberto</h5>
+      <p>Seguidores <b>mundiais</b> não têm reposição, e avisamos isso na hora da compra. A WeCare pode tentar a reposição mesmo assim, mas sem prometer que vai acontecer. A reposição também não vale para sempre.</p>
+
+      <h5>5. Prazos</h5>
+      <p>A reposição só abre <b>24 horas depois da compra</b>. Antes disso, a página só mostra quantas horas faltam e nada é pedido.</p>
+      <p>Depois de pedir, a reposição pode levar <b>até 48 horas</b> para aparecer no perfil. Um novo pedido para o mesmo perfil só pode ser feito depois de 48 horas do anterior. Pedir antes não deixa mais rápido.</p>
+
+      <h5>6. Seu perfil</h5>
+      <p>O perfil precisa estar <b>aberto</b> (qualquer pessoa consegue ver) e com o mesmo @ até a reposição terminar. Se o perfil estiver fechado, mudar de nome, for apagado ou for suspenso, a reposição pode não acontecer.</p>
+
+      <h5>7. Limite da reposição</h5>
+      <p>Repomos o que caiu, até o total que a WeCare entregou. A reposição não aumenta o número de seguidores além do que foi comprado.</p>
+
+      <h5>8. Instagram</h5>
+      <p>O Instagram pode apagar contas e limpar perfis quando quiser, e isso não depende da WeCare. A WeCare também não garante resultado de alcance, vendas ou crescimento.</p>
+
+      <h5>9. Uso correto da página</h5>
+      <p>A página tem limite de tentativas. É proibido usar a página com robôs, de forma abusiva ou para olhar perfil de outras pessoas. Podemos negar o pedido em caso de abuso ou fraude.</p>
+
+      <h5>10. Seus dados e o registro do pedido</h5>
+      <p>Para atender o pedido, usamos o @ que você digitou. Também guardamos o dia e a hora, o resultado, o link pelo qual você entrou, o aparelho usado e o endereço de rede (em formato protegido). Isso serve para conferir o pedido, evitar abuso e provar que você leu e concordou com estes termos, caso exista dúvida ou contestação. Não vendemos nem divulgamos esses dados.</p>
+
+      <h5>11. Sem ligação com o Instagram</h5>
+      <p>A WeCare é uma agência independente e não tem ligação, parceria ou aprovação do Instagram ou da Meta.</p>
+
+      <h5>12. Direitos da empresa</h5>
+      <p>A WeCare pode mudar estes termos, as regras da reposição e a página quando quiser. Vale a versão que está na página na hora do pedido. A marca, os textos e o visual são da Agência WeCare e não podem ser copiados sem autorização.</p>
+
+      <h5>13. Seus direitos e o foro</h5>
+      <p>Estes termos não tiram nenhum direito que a lei dá ao consumidor. Se tiver qualquer problema, o primeiro passo é falar com a equipe da WeCare. Fica escolhida a cidade de Balneário Camboriú (SC) para resolver questões na Justiça, a não ser que a lei mande outra cidade.</p>
+
+      <h5>Contato</h5>
+      <p>Dúvidas? Fale com a equipe que te enviou este link ou chame <b>@agencia.wecare</b> no Instagram.</p>
+    </div>
+    <div class="sh-body" id="b-priv" hidden>
+      <p>Esta página é da Agência WeCare Digital. Aqui explicamos, de forma simples, como cuidamos dos seus dados, seguindo a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).</p>
+
+      <h5>1. Quem cuida dos seus dados</h5>
+      <p>A <b>Agência WeCare Digital</b> é a responsável pelos dados desta página. Para falar sobre os seus dados, chame <b>@agencia.wecare</b> no Instagram.</p>
+
+      <h5>2. Quais dados usamos</h5>
+      <p>O <b>@ do Instagram</b> que você digitou, o dia e a hora do pedido, o resultado que a página mostrou, a vendedora do link pelo qual você entrou, se você marcou a caixinha dos Termos (e qual versão), o aparelho e o navegador usados e o endereço de rede, guardado em formato protegido. Não pedimos senha, CPF, dados de cartão nem dados bancários.</p>
+
+      <h5>3. Para que usamos</h5>
+      <p>Para conferir o seu pedido e pedir a reposição, evitar abuso e fraude, e provar o pedido e o seu aceite dos Termos caso exista dúvida ou contestação (por exemplo, da operadora do cartão, do Pix ou na Justiça).</p>
+
+      <h5>4. Por que podemos usar</h5>
+      <p>Porque você comprou o serviço e a reposição faz parte dele, porque precisamos proteger a página contra abuso e fraude, e porque precisamos guardar provas para nos defender quando houver contestação.</p>
+
+      <h5>5. Com quem compartilhamos</h5>
+      <p>Não vendemos os seus dados. O fornecedor do serviço recebe só o que é preciso para fazer a reposição. Usamos empresas de tecnologia para hospedar a página e guardar o registro, e elas podem ter servidores fora do Brasil. Também podemos informar autoridades quando a lei mandar.</p>
+
+      <h5>6. Por quanto tempo guardamos</h5>
+      <p>Pelo tempo necessário para cumprir o motivo acima e os prazos da lei, em geral até 5 anos. Depois disso, apagamos ou tornamos os dados anônimos.</p>
+
+      <h5>7. Como protegemos</h5>
+      <p>Só a equipe autorizada tem acesso. O endereço de rede é guardado em formato protegido, e as chaves do sistema ficam no servidor, nunca dentro desta página.</p>
+
+      <h5>8. Seus direitos</h5>
+      <p>Você pode pedir para saber quais dados temos sobre você, corrigir dados errados, pedir a exclusão ou o anonimato quando a lei permitir, saber com quem compartilhamos e retirar a sua concordância. É só chamar <b>@agencia.wecare</b> no Instagram. Alguns dados podem ser guardados por mais tempo quando a lei exigir ou quando forem necessários para a nossa defesa.</p>
+
+      <h5>9. Cookies</h5>
+      <p>Veja a explicação em <b>Cookies</b>, no rodapé da página.</p>
+
+      <h5>10. Mudanças</h5>
+      <p>Podemos atualizar esta política. Vale a versão que está na página. Versão de 12/12/2026.</p>
+    </div>
+
+    <div class="sh-body" id="b-cook" hidden>
+      <p>Cookies são pequenos arquivos que alguns sites guardam no seu aparelho.</p>
+
+      <h5>O que usamos</h5>
+      <p>Esta página <b>não usa cookies de anúncio, de análise ou de rastreamento</b>. Não temos pixel, Google Analytics nem propaganda aqui. Também não guardamos informações no seu navegador, além do que o próprio navegador precisa para abrir a página.</p>
+
+      <h5>Registros técnicos</h5>
+      <p>Como em qualquer site, o servidor que hospeda a página guarda registros técnicos de acesso (como o dia, a hora e o endereço de rede). Isso serve para a página funcionar e ficar segura.</p>
+
+      <h5>Outros sites</h5>
+      <p>Os botões que abrem o WhatsApp, o Instagram ou a loja levam para outros sites, que têm as próprias regras de cookies.</p>
+
+      <h5>Se isso mudar</h5>
+      <p>Se um dia usarmos algum cookie que não seja necessário, vamos avisar aqui e pedir a sua permissão antes. Versão de 12/12/2026.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var API="https://emokgiirltpbucyrzjxy.supabase.co/functions/v1/reposicao";
+  var TERMOS="2026-12-12-v3";
+  var $=function(id){return document.getElementById(id);};
+  var f=$("f"),inp=$("perfil"),b=$("b"),bs=$("bs"),bt=$("bt"),hint=$("hint"),res=$("res"),medal=$("medal"),pct=$("pct"),ico=$("ico"),st=$("st"),
+      rt=$("rt"),rm=$("rm"),gar=$("gar"),gd=$("gd"),gl=$("gl"),gf=$("gf"),ov=$("ov"),
+      lib=$("lib"),ld=$("ld"),ll=$("ll"),lf=$("lf"),chk=$("aceite"),chkw=$("chkw"),wa1=$("wa1"),wa2=$("wa2");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var HINT="Digite igual ao seu Instagram, com pontos e underlines.";
+  var V="";
+  try{var vv=(new URLSearchParams(location.search).get("v")||"").toUpperCase();if(/^W[0-9]{1,2}$/.test(vv))V=vv;}catch(x){}
+  var ZAP="";
+  var ICONS={
+    ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.8l4.6 4.6L19 7.6"/></svg>',
+    aviso:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.6h.01"/></svg>',
+    erro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.6h.01"/></svg>'
+  };
+  var STATUS={ok:"Tudo certo",aviso:"Verificação concluída",erro:"Não foi possível concluir"};
+
+  function ease(t){return 1-Math.pow(1-t,3);}
+  function setP(v){medal.style.setProperty("--p",v.toFixed(2));pct.textContent=Math.round(v)+"%";}
+
+  /* botão de falar com a equipe: WhatsApp da vendedora do link, ou Instagram da WeCare */
+  function waHref(){
+    if(!ZAP)return "https://www.instagram.com/agencia.wecare";
+    var p=inp.value.trim().replace(/^@+/,"");
+    var t="Oi! Vim pela página de reposição."+(p?" Meu @ é @"+p+".":"");
+    return "https://wa.me/"+ZAP+"?text="+encodeURIComponent(t);
+  }
+  function waAtualiza(){
+    var arr=[wa1,wa2];
+    for(var i=0;i<arr.length;i++){
+      arr[i].href=waHref();
+      arr[i].getElementsByTagName("span")[0].textContent=ZAP?"Falar com a equipe no WhatsApp":"Falar com a equipe";
+    }
+  }
+  inp.addEventListener("input",waAtualiza);
+  if(V){
+    fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({modo:"config",v:V})})
+      .then(function(r){return r.json();})
+      .then(function(d){if(d&&d.vendedora&&d.vendedora.whatsapp){ZAP=String(d.vendedora.whatsapp).replace(/\D/g,"");}waAtualiza();})
+      .catch(function(){});
+  }
+
+  function chamar(perfil,modo){
+    var ctl=new AbortController(),to=setTimeout(function(){ctl.abort();},70000);
+    return fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({perfil:perfil,modo:modo,v:V,aceite:chk.checked,termos:TERMOS}),signal:ctl.signal})
+      .then(function(r){return r.json();})
+      .catch(function(){return {tipo:"erro",titulo:"Não foi possível agora",mensagem:"Verifique a sua internet e tente de novo em alguns minutos."};})
+      .then(function(d){clearTimeout(to);return d;});
+  }
+
+  /* porcentagem sobe rápido até 92% e fecha em 100% quando a resposta chega */
+  function progresso(prom){
+    return new Promise(function(resolve){
+      var minDur=reduce?400:2300,t0=performance.now(),last=t0,p=0,data=null,fin=false,fStart=0,p0=0;
+      prom.then(function(d){data=d;});
+      requestAnimationFrame(function frame(now){
+        var t=now-t0,dt=now-last;last=now;
+        if(!fin){
+          p=Math.max(p,92*ease(Math.min(t/minDur,1)));
+          if(t>minDur&&!data)p=Math.min(97,p+dt*0.004);
+          if(data&&t>=minDur){fin=true;fStart=now;p0=p;}
+        }
+        if(fin){
+          var k=Math.min((now-fStart)/450,1);p=p0+(100-p0)*ease(k);setP(p);
+          if(k>=1){resolve(data);return;}
+        }else{setP(p);}
+        requestAnimationFrame(frame);
+      });
+    });
+  }
+
+  function contar(el,de,ate,dur){
+    var t0=performance.now();
+    requestAnimationFrame(function f2(now){
+      var k=Math.min((now-t0)/dur,1),v=Math.round(de+(ate-de)*ease(k));el.textContent=v;
+      if(k<1)requestAnimationFrame(f2);
+    });
+  }
+
+  function mostra(d){
+    var tipo=(d&&d.tipo)||"erro";
+    res.className="show "+tipo+" done";
+    medal.setAttribute("data-st",tipo);medal.classList.add("done");
+    ico.innerHTML=ICONS[tipo]||ICONS.aviso;
+    st.textContent=STATUS[tipo]||STATUS.aviso;
+    rt.textContent=(d&&d.titulo)||"Não foi possível agora";
+    rm.textContent=(d&&d.mensagem)||"Tente de novo em alguns minutos.";
+    if(d&&d.liberacao){
+      var h=Math.max(1,Math.min(24,d.liberacao.horas));
+      lib.className="gar show";lf.style.width="0%";ld.textContent=24;
+      ll.textContent=h===1?"hora":"horas";
+      setTimeout(function(){lf.style.width=((24-h)/24*100)+"%";contar(ld,24,h,reduce?10:1200);},reduce?10:550);
+    }
+    if(d&&d.garantia&&!d.liberacao){
+      var tot=d.garantia.total||30,rest=Math.max(0,Math.min(tot,d.garantia.restantes));
+      gar.className="gar show";gf.style.width="0%";gd.textContent=tot;
+      gl.textContent=rest===1?"dia restante, o último":"dias restantes";
+      setTimeout(function(){gf.style.width=(rest/tot*100)+"%";contar(gd,tot,rest,reduce?10:1200);},reduce?10:550);
+    }
+  }
+
+  function limpa(){
+    res.className="show";medal.classList.remove("done");medal.setAttribute("data-st","load");
+    ico.innerHTML="";gar.className="gar";gf.style.width="0%";lib.className="gar";lf.style.width="0%";setP(0);st.textContent="Verificando o seu pedido";
+  }
+
+  function roda(modo){
+    var v=inp.value.trim();
+    if(!v){hint.textContent="Digite o seu @ para continuar.";hint.style.color="#ff7a85";inp.focus();return;}
+    if(modo==="solicitar"&&!chk.checked){chkw.classList.add("err");hint.textContent="Marque a caixinha para continuar.";hint.style.color="#ff7a85";return;}
+    if(b.disabled)return;
+    chkw.classList.remove("err");hint.textContent=HINT;hint.style.color="";
+    b.disabled=true;bs.disabled=true;inp.disabled=true;bt.textContent="Verificando...";
+    limpa();waAtualiza();
+    try{res.scrollIntoView({behavior:reduce?"auto":"smooth",block:"nearest"});}catch(x){}
+    progresso(chamar(v,modo)).then(function(d){
+      mostra(d);
+      b.disabled=false;bs.disabled=false;inp.disabled=false;bt.textContent="Pedir reposição";
+    });
+  }
+  f.addEventListener("submit",function(e){e.preventDefault();roda("solicitar");});
+  bs.addEventListener("click",function(){roda("status");});
+  chk.addEventListener("change",function(){if(chk.checked){chkw.classList.remove("err");hint.textContent=HINT;hint.style.color="";}});
+
+  /* Termos de Uso, Privacidade e Cookies */
+  var ultimo=null;
+  var DOCS={
+    termos:{id:"b-termos",t:"Termos de Uso",s:"Reposição WeCare, versão de 12/12/2026"},
+    priv:{id:"b-priv",t:"Política de Privacidade",s:"Seus dados e a LGPD, versão de 12/12/2026"},
+    cook:{id:"b-cook",t:"Cookies",s:"Como esta página usa cookies"}
+  };
+  function abre(e){
+    var k=(e&&e.currentTarget&&e.currentTarget.getAttribute("data-doc"))||"termos";
+    for(var n in DOCS){$(DOCS[n].id).hidden=(n!==k);}
+    $("ttt").textContent=DOCS[k].t;$("tts").textContent=DOCS[k].s;
+    $(DOCS[k].id).scrollTop=0;
+    ultimo=document.activeElement;ov.hidden=false;ov.className="ov open";document.body.classList.add("lock");$("fecha").focus();
+  }
+  function fecha(){ov.className="ov";ov.hidden=true;document.body.classList.remove("lock");if(ultimo&&ultimo.focus)ultimo.focus();}
+  var bts=document.querySelectorAll("[data-doc]");
+  for(var i=0;i<bts.length;i++)bts[i].addEventListener("click",abre);
+  $("fecha").addEventListener("click",fecha);
+  ov.addEventListener("click",function(e){if(e.target===ov)fecha();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ov.className.indexOf("open")>-1)fecha();});
+})();
+</script>
+</body>
+</html>
