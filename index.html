@@ -346,6 +346,17 @@ h1{font-size:clamp(26px,8vw,46px);white-space:nowrap}
 h1 .ck{width:.74em;height:.74em;margin-left:8px}
 .rc{margin-bottom:-78px}
 .card{margin-top:36px}
+
+/* FAQ novo */
+.faq{position:relative;margin-top:26px;padding:20px 18px 6px;border:2px solid rgba(224,48,60,.8);border-radius:28px;background:linear-gradient(180deg,#141418,#0c0c0f);
+  box-shadow:0 0 0 1px rgba(224,32,47,.18),0 0 38px -4px rgba(224,32,47,.5),inset 0 0 40px -14px rgba(224,32,47,.35)}
+.fq-t{display:block;width:min(100%,330px);height:auto;margin:0 auto 6px;mix-blend-mode:screen}
+.faq details{border-bottom:0;position:relative;padding:0}
+.faq details+details:before{content:"";display:block;height:1px;background:linear-gradient(90deg,transparent,rgba(224,48,60,.55),transparent)}
+.faq summary{padding:18px 2px;font-size:16.5px;font-weight:700;color:#fff;gap:14px}
+.faq summary:after{content:"";width:40px;height:40px;flex:0 0 auto;background:url(i-plus.webp) center/contain no-repeat;filter:drop-shadow(0 0 8px rgba(224,32,47,.55))}
+.faq details[open] summary:after{content:"";width:26px;height:6px;margin:0 4px;border-radius:4px;background:linear-gradient(180deg,#ff6a75,#e0202f);box-shadow:0 0 10px rgba(255,47,63,.9);filter:none}
+.faq details p{margin:0 0 18px;padding:16px 18px;border-radius:18px;border:1.5px solid #3a3a40;background:linear-gradient(180deg,#26262a,#1c1c20);font-size:14.5px;color:#e4dfd6;line-height:1.5}
 </style>
 </head>
 <body>
@@ -440,8 +451,7 @@ h1 .ck{width:.74em;height:.74em;margin-left:8px}
   </ul>
 
   <div class="sep"></div>
-  <h3>Dúvidas frequentes</h3>
-  <div class="faq">
+  <div class="faq"><img class="fq-t" src="faq-titulo.webp" width="720" height="111" alt="Dúvidas frequentes">
     <details><summary>Por que seguidor mundial não tem reposição?</summary><p>Seguidor mundial vem de vários países e cai mais. Por isso, na hora da compra a gente avisa que ele não tem reposição.</p></details>
     <details><summary>Por que meus seguidores caíram?</summary><p>O Instagram limpa contas de tempos em tempos, e parte dos seguidores pode sair. Por isso a gente dá 30 dias de reposição nos seguidores brasileiros e orgânicos.</p></details>
     <details><summary>Comprei seguidores em outro lugar também. Vocês repõem tudo?</summary><p>Não. A gente repõe só o que você comprou com a WeCare. Se comprou 100 mil em outro lugar e 1.000 com a gente, repomos até 1.000.</p></details>
