@@ -211,8 +211,9 @@ footer p+p{margin-top:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lojab{display:block;margin-top:14px;border-radius:10px;overflow:hidden;line-height:0;background:#0d0d12}
 .lojab img{display:block;width:100%;height:auto}
-.soc3d{display:flex;justify-content:center;gap:2px;margin:6px auto 0;max-width:470px}
-.soc3d a{flex:1 1 0;min-width:0;display:block}
+.soc3d{display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin:6px auto 0;max-width:520px}
+.soc3d a{flex:0 0 50%;min-width:0;display:block}
+@media(min-width:600px){.soc3d{max-width:700px}.soc3d a{flex:0 0 33.33%}}
 .fl .linkbtn+.linkbtn{position:relative}
 .fl .linkbtn+.linkbtn:before{content:"";position:absolute;left:-13px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--mut)}
 .badge{display:inline-flex;align-items:center;gap:9px;margin:4px auto 0;padding:9px 14px;white-space:nowrap;max-width:100%;border-radius:999px;border:1px solid rgba(220,198,163,.35);background:linear-gradient(180deg,rgba(220,198,163,.1),rgba(220,198,163,.03));font-size:12px;color:#cfc9be}
@@ -388,8 +389,9 @@ a.lj{display:inline-flex;align-items:center;justify-content:center;height:44px;p
 
   <footer>
     <div class="soc3d">
-      <a href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener"><img src="instagram3d.webp" width="760" height="411" alt="Instagram da Agência WeCare" loading="lazy"></a>
-      <a href="https://agenciawecare.com.br" target="_blank" rel="noopener"><img src="site3d.webp" width="760" height="410" alt="Nosso site" loading="lazy"></a>
+      <a href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener"><img src="instagram3d.webp" width="760" height="420" alt="Instagram da Agência WeCare" loading="lazy"></a>
+      <a href="https://www.tiktok.com/@agencia.wecare1" target="_blank" rel="noopener"><img src="tiktok3d.webp" width="760" height="418" alt="TikTok da Agência WeCare" loading="lazy"></a>
+      <a href="https://agenciawecare.com.br/" target="_blank" rel="noopener"><img src="site3d.webp" width="760" height="418" alt="Nosso site" loading="lazy"></a>
     </div>
     <div class="fl"><button type="button" class="linkbtn" data-doc="termos">Termos de Uso</button><button type="button" class="linkbtn" data-doc="priv">Privacidade</button><button type="button" class="linkbtn" data-doc="cook">Cookies</button></div>
     <div class="badge"><b>Agência WeCare</b><i></i><span>10 anos no mercado</span><s aria-hidden="true">★★★★★</s></div>
