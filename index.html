@@ -206,9 +206,22 @@ footer p+p{margin-top:6px}
 .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 4px}
 .soc a{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(220,198,163,.4);background:linear-gradient(180deg,rgba(220,198,163,.11),rgba(220,198,163,.03));color:var(--champ);font-weight:700;font-size:14px;text-decoration:none}
 .soc svg{width:18px;height:18px;flex:0 0 auto}
+.wa3d{display:block;width:100%;max-width:440px;margin:22px auto 0;-webkit-tap-highlight-color:transparent}
+.wa3d img,.soc3d img{display:block;width:100%;height:auto;mix-blend-mode:screen}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lojab{display:block;margin-top:14px;border-radius:10px;overflow:hidden;line-height:0;background:#0d0d12}
+.lojab img{display:block;width:100%;height:auto}
+.soc3d{display:flex;justify-content:center;gap:2px;margin:6px auto 0;max-width:470px}
+.soc3d a{flex:1 1 0;min-width:0;display:block}
+.fl .linkbtn+.linkbtn{position:relative}
+.fl .linkbtn+.linkbtn:before{content:"";position:absolute;left:-13px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:var(--mut)}
+.badge{display:inline-flex;align-items:center;gap:9px;margin:4px auto 0;padding:9px 14px;white-space:nowrap;max-width:100%;border-radius:999px;border:1px solid rgba(220,198,163,.35);background:linear-gradient(180deg,rgba(220,198,163,.1),rgba(220,198,163,.03));font-size:12px;color:#cfc9be}
+.badge b{color:#fff;font-weight:700}
+.badge i{width:1px;height:16px;background:rgba(220,198,163,.4)}
+.badge s{text-decoration:none;color:#e6c46d;letter-spacing:1px}
 .emp{margin-top:16px;font-size:12px;color:#8d887f;line-height:1.6}
 .emp b{color:#b5afa5;font-weight:600}
-.fl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin:16px 0 12px;font-size:13.5px}
+.fl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:20px 0 16px;font-size:13.5px}
 .fine{margin-top:14px;font-size:11.5px;color:#77736b}
 
 /* ===== termos ===== */
@@ -368,21 +381,18 @@ a.lj{display:inline-flex;align-items:center;justify-content:center;height:44px;p
     <details><summary>Como sei se o meu pedido já terminou?</summary><p>Digite o @ e toque em "Ver meu pedido". A página mostra cada serviço que você comprou e quanto já entrou.</p></details>
   </div>
 
-  <a class="wa" id="wa2" href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg><span>Falar com a equipe</span></a>
+  <a class="wa3d" id="wa2" href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener"><img src="whatsapp3d.webp" width="760" height="404" alt="Falar com a equipe" loading="lazy"><span class="sr">Falar com a equipe</span></a>
 
   <div class="sep" style="margin-top:30px;margin-bottom:-8px"></div>
-  <div class="loja">
-    <p>Quer comprar mais seguidores ou engajamento?</p>
-    <a class="lj" href="https://loja-wecare.vercel.app" target="_blank" rel="noopener">Ir para a loja</a>
-  </div>
+  <a class="lojab" href="https://loja-wecare.vercel.app" target="_blank" rel="noopener"><img src="loja-banner.webp" width="1000" height="577" alt="Quer comprar mais seguidores ou engajamento? Ir para a Loja" loading="lazy"></a>
 
   <footer>
-    <div class="fl"><button type="button" class="linkbtn" data-doc="termos">Termos de Uso</button><button type="button" class="linkbtn" data-doc="priv">Privacidade</button><button type="button" class="linkbtn" data-doc="cook">Cookies</button></div>
-    <p>Agência WeCare, 10 anos no mercado.</p>
-    <div class="soc">
-      <a href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>Instagram</a>
-      <a href="https://agenciawecare.com.br" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Nosso site</a>
+    <div class="soc3d">
+      <a href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener"><img src="instagram3d.webp" width="760" height="411" alt="Instagram da Agência WeCare" loading="lazy"></a>
+      <a href="https://agenciawecare.com.br" target="_blank" rel="noopener"><img src="site3d.webp" width="760" height="410" alt="Nosso site" loading="lazy"></a>
     </div>
+    <div class="fl"><button type="button" class="linkbtn" data-doc="termos">Termos de Uso</button><button type="button" class="linkbtn" data-doc="priv">Privacidade</button><button type="button" class="linkbtn" data-doc="cook">Cookies</button></div>
+    <div class="badge"><b>Agência WeCare</b><i></i><span>10 anos no mercado</span><s aria-hidden="true">★★★★★</s></div>
     <p class="emp"><b>Agência WeCare Digital LTDA</b><br>CNPJ 26.356.036/0001-04<br>Escritório físico em Camboriú, Santa Catarina</p>
     <p class="fine">© 2026 Agência WeCare Digital LTDA. Todos os direitos reservados.</p>
   </footer>
