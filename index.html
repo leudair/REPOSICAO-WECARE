@@ -127,12 +127,28 @@ button.go:disabled{opacity:.6;cursor:not-allowed}
 .status{margin-top:34px;text-align:center;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--champ);font-weight:700}
 .out{margin-top:14px;border-radius:16px;padding:18px;border:1px solid var(--line);background:#0a0a0e;opacity:0;max-height:0;overflow:hidden;padding-top:0;padding-bottom:0;border-width:0;
   transition:opacity .45s ease,max-height .6s ease,padding .45s ease}
-#res.done .out{opacity:1;max-height:1100px;padding:18px;border-width:1px}
+#res.done .out{opacity:1;max-height:6000px;padding:18px;border-width:1px}
 #res.ok .out{border-color:rgba(62,207,142,.45);background:linear-gradient(180deg,rgba(62,207,142,.08),#0a0a0e)}
 #res.aviso .out{border-color:rgba(220,198,163,.4);background:linear-gradient(180deg,rgba(220,198,163,.07),#0a0a0e)}
 #res.erro .out{border-color:rgba(224,32,47,.5);background:linear-gradient(180deg,rgba(224,32,47,.09),#0a0a0e)}
 .out h2{font-size:19px;font-weight:700;margin-bottom:6px;text-align:center}
 .out p{font-size:15px;color:#d6d1c8;text-align:center}
+
+/* andamento do pedido (Ver meu pedido) */
+.lista{display:none;margin-top:16px;text-align:left}
+.lista.show{display:block;animation:in .45s ease}
+.lg{margin-top:12px;padding:14px;border-radius:14px;background:linear-gradient(180deg,#111118,#0b0b10);border:1px solid var(--line)}
+.lg:first-child{margin-top:0}
+.lg h4{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--champ);font-weight:700;margin-bottom:8px}
+.li{padding:8px 0;border-top:1px solid rgba(220,198,163,.12)}
+.li:first-of-type{border-top:0}
+.li-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14.5px;color:#e9e4da}
+.li-t b{font-variant-numeric:tabular-nums;font-weight:700;color:#fff;white-space:nowrap}
+.li-b{position:relative;height:8px;margin-top:7px;border-radius:6px;background:#06060a;border:1px solid rgba(220,198,163,.18);overflow:hidden}
+.li-b i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(90deg,var(--champ2),var(--champ));transition:width 1.1s ease}
+.li-e{margin-top:5px;font-size:12px;color:var(--mut);letter-spacing:.03em}
+.li.ok .li-b i{background:linear-gradient(90deg,#2fae78,#3ecf8e)}
+.li.ok .li-e{color:#3ecf8e}
 
 /* garantia */
 .gar{display:none;margin-top:16px;padding:18px 16px;border-radius:14px;background:linear-gradient(180deg,#111118,#0b0b10);border:1px solid var(--line);text-align:center}
@@ -263,12 +279,12 @@ a.lj{display:inline-flex;align-items:center;justify-content:center;height:44px;p
     <label for="perfil">Seu @ do Instagram</label>
     <div class="field">
       <span>@</span>
-      <input id="perfil" name="perfil" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" placeholder="seuperfil" aria-describedby="hint">
+      <input id="perfil" name="perfil" type="text" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="300" placeholder="seuperfil" aria-describedby="hint">
     </div>
     <label class="chk" id="chkw"><input type="checkbox" id="aceite"><span>Li e concordo com os <button type="button" class="linkbtn" data-doc="termos">Termos de Uso</button>.</span></label>
     <button type="submit" class="go" id="b"><span id="bt">Pedir reposição</span></button>
-    <button type="button" class="sec" id="bs">Ver status do pedido</button>
-    <p class="hint" id="hint">Digite igual ao seu Instagram, com pontos e underlines.</p>
+    <button type="button" class="sec" id="bs">Ver meu pedido</button>
+    <p class="hint" id="hint">Digite o seu @ igual ao Instagram. Para repor as curtidas de uma publicação, cole o link dela no lugar do @.</p>
 
     <div id="res" aria-live="polite">
       <div class="scene" id="scene">
@@ -283,6 +299,7 @@ a.lj{display:inline-flex;align-items:center;justify-content:center;height:44px;p
       <div class="out" id="out">
         <h2 id="rt"></h2>
         <p id="rm"></p>
+        <div class="lista" id="lista"></div>
         <div class="gar" id="gar">
           <div class="gar-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg>Dos 30 dias de reposição</div>
           <div class="gar-big"><span id="gd">30</span><small id="gl">dias restantes</small></div>
@@ -345,7 +362,7 @@ a.lj{display:inline-flex;align-items:center;justify-content:center;height:44px;p
     <details><summary>Quanto tempo leva para voltar?</summary><p>Até 48 horas depois do pedido de reposição. Não precisa pedir de novo nesse tempo.</p></details>
     <details><summary>Quando posso pedir a reposição?</summary><p>A partir de 24 horas depois da compra e até 30 dias. Se você pediu agora, só pode pedir de novo depois de 48 horas.</p></details>
     <details><summary>Meu perfil pode estar fechado?</summary><p>Não. Deixe o perfil aberto, para qualquer pessoa conseguir ver, até a reposição terminar.</p></details>
-    <details><summary>Como sei se o meu pedido já terminou?</summary><p>Digite o @ e toque em "Ver status do pedido". A página mostra se ele está na fila, entrando ou terminado.</p></details>
+    <details><summary>Como sei se o meu pedido já terminou?</summary><p>Digite o @ e toque em "Ver meu pedido". A página mostra cada serviço que você comprou e quanto já entrou.</p></details>
   </div>
 
   <a class="wa" id="wa2" href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg><span>Falar com a equipe</span></a>
@@ -480,10 +497,10 @@ a.lj{display:inline-flex;align-items:center;justify-content:center;height:44px;p
   var TERMOS="2026-12-12-v4";
   var $=function(id){return document.getElementById(id);};
   var f=$("f"),inp=$("perfil"),b=$("b"),bs=$("bs"),bt=$("bt"),hint=$("hint"),res=$("res"),medal=$("medal"),pct=$("pct"),ico=$("ico"),st=$("st"),
-      rt=$("rt"),rm=$("rm"),gar=$("gar"),gd=$("gd"),gl=$("gl"),gf=$("gf"),ov=$("ov"),
+      rt=$("rt"),rm=$("rm"),lista=$("lista"),gar=$("gar"),gd=$("gd"),gl=$("gl"),gf=$("gf"),ov=$("ov"),
       lib=$("lib"),ld=$("ld"),ll=$("ll"),lf=$("lf"),chk=$("aceite"),chkw=$("chkw"),wa1=$("wa1"),wa2=$("wa2");
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var HINT="Digite igual ao seu Instagram, com pontos e underlines.";
+  var HINT="Digite o seu @ igual ao Instagram. Para repor as curtidas de uma publicação, cole o link dela no lugar do @.";
   var V="";
   try{var vv=(new URLSearchParams(location.search).get("v")||"").toUpperCase();if(/^W[0-9]{1,2}$/.test(vv))V=vv;}catch(x){}
   var ZAP="";
@@ -576,6 +593,24 @@ a.lj{display:inline-flex;align-items:center;justify-content:center;height:44px;p
     st.textContent=STATUS[tipo]||STATUS.aviso;
     rt.textContent=(d&&d.titulo)||"Não foi possível agora";
     rm.textContent=(d&&d.mensagem)||"Tente de novo em alguns minutos.";
+    lista.className="lista";lista.innerHTML="";
+    if(d&&d.itens&&d.itens.length){
+      for(var gi=0;gi<d.itens.length;gi++){
+        var g=d.itens[gi],box=document.createElement("div"),h4=document.createElement("h4");
+        box.className="lg";h4.textContent=g.titulo;box.appendChild(h4);
+        for(var li=0;li<g.linhas.length;li++){
+          var x=g.linhas[li],row=document.createElement("div"),tt=document.createElement("div"),nm=document.createElement("span"),bv=document.createElement("b"),bar=document.createElement("div"),fi=document.createElement("i"),es=document.createElement("div");
+          row.className="li"+(x.estado==="concluido"?" ok":"");tt.className="li-t";bar.className="li-b";es.className="li-e";
+          nm.textContent=x.nome;bv.textContent=Number(x.entrou).toLocaleString("pt-BR")+" de "+Number(x.total).toLocaleString("pt-BR");
+          es.textContent=x.estado==="concluido"?"Terminou":x.estado==="entrando"?"Entrando agora":"Na fila";
+          tt.appendChild(nm);tt.appendChild(bv);bar.appendChild(fi);row.appendChild(tt);row.appendChild(bar);row.appendChild(es);box.appendChild(row);
+          fi.setAttribute("data-w",Math.round(Math.min(1,x.entrou/Math.max(1,x.total))*100));
+        }
+        lista.appendChild(box);
+      }
+      lista.className="lista show";
+      setTimeout(function(){var fs=lista.getElementsByTagName("i");for(var k=0;k<fs.length;k++){fs[k].style.width=fs[k].getAttribute("data-w")+"%";}},reduce?10:550);
+    }
     if(d&&d.liberacao){
       var h=Math.max(1,Math.min(24,d.liberacao.horas));
       lib.className="gar show";lf.style.width="0%";ld.textContent=24;
@@ -592,7 +627,7 @@ a.lj{display:inline-flex;align-items:center;justify-content:center;height:44px;p
 
   function limpa(){
     res.className="show";medal.classList.remove("done");medal.setAttribute("data-st","load");
-    ico.innerHTML="";gar.className="gar";gf.style.width="0%";lib.className="gar";lf.style.width="0%";setP(0);st.textContent="Verificando o seu pedido";
+    ico.innerHTML="";lista.className="lista";lista.innerHTML="";gar.className="gar";gf.style.width="0%";lib.className="gar";lf.style.width="0%";setP(0);st.textContent="Verificando o seu pedido";
   }
 
   function roda(modo){
