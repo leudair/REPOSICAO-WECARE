@@ -206,6 +206,16 @@ footer p+p{margin-top:6px}
 .soc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 4px}
 .soc a{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(220,198,163,.4);background:linear-gradient(180deg,rgba(220,198,163,.11),rgba(220,198,163,.03));color:var(--champ);font-weight:700;font-size:14px;text-decoration:none}
 .soc svg{width:18px;height:18px;flex:0 0 auto}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:6px auto 0;max-width:560px}
+.sb{--c:#ff4655;--g:rgba(255,70,85,.5);position:relative;display:flex;align-items:center;justify-content:center;gap:10px;height:64px;padding:0 10px;border-radius:999px;text-decoration:none;color:#fff;font-weight:800;font-size:17px;letter-spacing:.1px;-webkit-tap-highlight-color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.02) 46%,rgba(0,0,0,.25)),#16161b;border:1px solid rgba(255,255,255,.2);box-shadow:0 0 0 4px rgba(255,255,255,.035),0 10px 26px -12px var(--g),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .15s}
+.sb:before{content:"";position:absolute;inset:5px;border-radius:999px;border:1.5px solid var(--c);box-shadow:0 0 12px -1px var(--g),inset 0 0 12px -4px var(--g);pointer-events:none}
+.sb:active{transform:scale(.98)}
+.sb svg{width:26px;height:26px;flex:0 0 auto;color:var(--c);filter:drop-shadow(0 0 5px var(--g))}
+.sb b{font-weight:800;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6);white-space:nowrap}
+.sb-w{--c:#ece9e4;--g:rgba(236,233,228,.38)}
+.sb-g{--c:#25d366;--g:rgba(37,211,102,.5)}
+.sb-g svg{color:#25d366}
+@media(max-width:380px){.sb{font-size:15px;height:58px;gap:7px}.sb svg{width:22px;height:22px}}
 .wa3d{display:block;width:100%;max-width:440px;margin:22px auto 0;-webkit-tap-highlight-color:transparent}
 .wa3d img,.soc3d img{display:block;width:100%;height:auto;mix-blend-mode:screen}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -222,7 +232,7 @@ footer p+p{margin-top:6px}
 .badge s{text-decoration:none;color:#e6c46d;letter-spacing:1px}
 .emp{margin-top:16px;font-size:12px;color:#8d887f;line-height:1.6}
 .emp b{color:#b5afa5;font-weight:600}
-.fl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:20px 0 16px;font-size:13.5px}
+.fl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:30px 0 16px;font-size:13.5px}
 .fine{margin-top:14px;font-size:11.5px;color:#77736b}
 
 /* ===== termos ===== */
@@ -382,16 +392,16 @@ a.lj{display:inline-flex;align-items:center;justify-content:center;height:44px;p
     <details><summary>Como sei se o meu pedido já terminou?</summary><p>Digite o @ e toque em "Ver meu pedido". A página mostra cada serviço que você comprou e quanto já entrou.</p></details>
   </div>
 
-  <a class="wa3d" id="wa2" href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener"><img src="whatsapp3d.webp" width="760" height="404" alt="Falar com a equipe" loading="lazy"><span class="sr">Falar com a equipe</span></a>
 
   <div class="sep" style="margin-top:30px;margin-bottom:-8px"></div>
   <a class="lojab" href="https://loja-wecare.vercel.app" target="_blank" rel="noopener"><img src="loja-banner.webp" width="1000" height="577" alt="Quer comprar mais seguidores ou engajamento? Ir para a Loja" loading="lazy"></a>
 
   <footer>
-    <div class="soc3d">
-      <a href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener"><img src="instagram3d.webp" width="760" height="420" alt="Instagram da Agência WeCare" loading="lazy"></a>
-      <a href="https://www.tiktok.com/@agencia.wecare1" target="_blank" rel="noopener"><img src="tiktok3d.webp" width="760" height="418" alt="TikTok da Agência WeCare" loading="lazy"></a>
-      <a href="https://agenciawecare.com.br/" target="_blank" rel="noopener"><img src="site3d.webp" width="760" height="418" alt="Nosso site" loading="lazy"></a>
+    <div class="sg">
+      <a class="sb sb-r" href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg><b>Instagram</b></a>
+      <a class="sb sb-r" href="https://www.tiktok.com/@agencia.wecare1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 6.7a4.7 4.7 0 0 1-3.5-1.6A4.7 4.7 0 0 1 15 2h-3.3v13.1a2.7 2.7 0 1 1-2.7-2.7c.3 0 .5 0 .8.1V9.1a6 6 0 1 0 5.2 5.9V9a8 8 0 0 0 4.6 1.5z"/></svg><b>TikTok</b></a>
+      <a class="sb sb-w" href="https://agenciawecare.com.br/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>Nosso site</b></a>
+      <a class="sb sb-g" id="wa2" href="https://www.instagram.com/agencia.wecare" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/><path d="M9.2 8.6c0 3.4 2.8 6.2 6.2 6.2l.9-1.4-1.9-.9-.9.8c-.9-.4-1.6-1.1-2-2l.8-.9-.9-1.9z" fill="currentColor" stroke="none"/></svg><b>WhatsApp</b><span class="sr">Falar com a equipe</span></a>
     </div>
     <div class="fl"><button type="button" class="linkbtn" data-doc="termos">Termos de Uso</button><button type="button" class="linkbtn" data-doc="priv">Privacidade</button><button type="button" class="linkbtn" data-doc="cook">Cookies</button></div>
     <div class="badge"><b>Agência WeCare</b><i></i><span>10 anos no mercado</span><s aria-hidden="true">★★★★★</s></div>
