@@ -627,10 +627,6 @@ a.lj{display:inline-flex;align-items:center;justify-content:center;height:44px;p
         var res2=[];
         for(var oi=0;oi<ordem.length;oi++){var z=soma[ordem[oi]];z.estado=z.entrou>=z.total?"concluido":z.entrou>0?"entrando":"fila";res2.push(z);}
         lista.appendChild(mkGrupo("Publicações ("+posts.length+")",res2));
-        var det=document.createElement("details"),sm=document.createElement("summary");
-        det.className="lg det";sm.textContent="Ver cada publicação";det.appendChild(sm);
-        for(var qi=0;qi<posts.length;qi++){var sub=mkGrupo(posts[qi].titulo,posts[qi].linhas);sub.className="sub";det.appendChild(sub);}
-        lista.appendChild(det);
       }
       lista.className="lista show";
       setTimeout(function(){var fs=lista.getElementsByTagName("i");for(var k=0;k<fs.length;k++){fs[k].style.width=fs[k].getAttribute("data-w")+"%";}},reduce?10:550);
