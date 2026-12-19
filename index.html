@@ -146,6 +146,10 @@ button.go:disabled{opacity:.6;cursor:not-allowed}
 #res.erro .out{border-color:rgba(224,32,47,.5);background:linear-gradient(180deg,rgba(224,32,47,.09),#0a0a0e)}
 .out h2{font-size:19px;font-weight:700;margin-bottom:6px;text-align:center}
 .out p{font-size:15px;color:#d6d1c8;text-align:center}
+.prazo{display:none;margin-top:16px;padding:13px 15px;border-radius:12px;border:1px solid rgba(220,198,163,.4);background:rgba(220,198,163,.07);text-align:center}
+.prazo.show{display:block;animation:in .4s ease}
+.prazo b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--champ);margin-bottom:5px}
+.prazo span{display:block;font-size:14px;line-height:1.45;color:#d6d1c8}
 
 /* andamento do pedido (Ver meu pedido) */
 .lista{display:none;margin-top:16px;text-align:left}
@@ -422,6 +426,7 @@ h3,.status,.lg h4,.det summary,.gar-pill,footer a,.linkbtn,.aceite a,.li-e,.li.o
         <h2 id="rt"></h2>
         <p id="rm"></p>
         <div class="lista" id="lista"></div>
+        <div class="prazo" id="prazo"><b>Prazo</b><span>Pode levar até 24 horas para iniciar. Depois que iniciou, geralmente entra rápido.</span></div>
         <div class="gar" id="gar">
           <div class="gar-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg>Dos 30 dias de reposição</div>
           <div class="gar-big"><span id="gd">30</span><small id="gl">dias restantes</small></div>
@@ -707,6 +712,7 @@ h3,.status,.lg h4,.det summary,.gar-pill,footer a,.linkbtn,.aceite a,.li-e,.li.o
     rt.textContent=(d&&d.titulo)||"Não foi possível agora";
     rm.textContent=(d&&d.mensagem)||"Tente de novo em alguns minutos.";
     lista.className="lista";lista.innerHTML="";
+    var pz=document.getElementById("prazo");pz.className=(d&&d.codigo==="status_fila")?"prazo show":"prazo";
     if(d&&d.itens&&d.itens.length){
       var mkLinha=function(x){
         var row=document.createElement("div"),tt=document.createElement("div"),nm=document.createElement("span"),bv=document.createElement("b"),bar=document.createElement("div"),fi=document.createElement("i"),es=document.createElement("div");
@@ -757,7 +763,7 @@ h3,.status,.lg h4,.det summary,.gar-pill,footer a,.linkbtn,.aceite a,.li-e,.li.o
 
   function limpa(){
     res.className="show";medal.classList.remove("done");medal.setAttribute("data-st","load");
-    ico.innerHTML="";lista.className="lista";lista.innerHTML="";gar.className="gar";gf.style.width="0%";lib.className="gar";lf.style.width="0%";setP(0);st.textContent="Verificando o seu pedido";
+    ico.innerHTML="";lista.className="lista";lista.innerHTML="";document.getElementById("prazo").className="prazo";gar.className="gar";gf.style.width="0%";lib.className="gar";lf.style.width="0%";setP(0);st.textContent="Verificando o seu pedido";
   }
 
   function roda(modo){
